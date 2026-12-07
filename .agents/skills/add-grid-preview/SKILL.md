@@ -1,11 +1,12 @@
 ---
+name: add-grid-preview
 description: Create README preview images for a NEW grid type, matching the existing image set
 argument-hint: <new grid, e.g. "TriangleGrid(10, 10, 1f)" or the grid class + intent>
 allowed-tools: mcp__UnityMCP__set_active_instance, mcp__UnityMCP__manage_editor, mcp__UnityMCP__execute_code, mcp__UnityMCP__manage_scene, mcp__UnityMCP__read_console, Bash, Read, Glob
 ---
 
 Create the two preview images (`-light` + `-dark` webp) for a **new** grid type so it slots into the existing
-README set. This adds images for `$ARGUMENTS`; it does **not** regenerate the grids that already have previews.
+README set. This adds images for the grid the user named with the command; it does **not** regenerate the grids that already have previews.
 
 ## Step 1 - Study the existing set first
 
@@ -22,7 +23,7 @@ Before rendering anything, look at what's already there so the new tile matches:
 
 ## Step 2 - Define the new grid
 
-From `$ARGUMENTS`, work out:
+From the grid the user named, work out:
 
 - The **slug** (kebab-case, e.g. `triangle`, `rhombille`). The two outputs will be `<slug>-light.webp` / `<slug>-dark.webp`.
 - How to **construct** the grid as an `Appegy.Tessera.ITessellation`. Read its constructor in `src/Runtime/Grids/...`
